@@ -860,6 +860,69 @@ input[type='range'] {
   width: min(420px, 92%);
   text-align: center;
 }
+.app.authPage {
+  display: grid;
+  place-items: center;
+  padding: max(20px, env(safe-area-inset-top)) 0 max(20px, env(safe-area-inset-bottom));
+}
+.authPage .auth {
+  margin: 0;
+  position: relative;
+}
+.authTheme {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: var(--muted);
+}
+.authModes {
+  display: flex;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--sub);
+}
+.authModes button {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--muted);
+}
+.authModes button[aria-pressed='true'] {
+  background: var(--card);
+  color: var(--green);
+  box-shadow: var(--shadow);
+}
+.authModes,
+.auth h2,
+.auth small,
+.auth [role='status'] {
+  margin-top: 20px;
+}
+.auth .action {
+  margin: 8px auto 0;
+  color: var(--green);
+}
+.auth .action:hover {
+  text-decoration: underline;
+}
+.auth .primary:disabled {
+  opacity: 0.7;
+}
+.passwordField {
+  position: relative;
+  text-align: left;
+}
+.passwordField input {
+  padding-right: 48px;
+}
+.passwordField button {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  color: var(--muted);
+}
 .auth label {
   text-align: left;
 }

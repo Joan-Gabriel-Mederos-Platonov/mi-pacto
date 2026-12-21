@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Bell, CalendarDays, CalendarRange, Moon, Sun, Target, Trophy, User } from 'lucide-react'
 import { type Data, type Change, apply, clock } from '@/lib/domain'
 import { db, read, write, persistAwards } from '@/lib/repository'
+import { Auth } from './Auth'
 import { Alarm } from './Reminders'
 import { tip } from './Inspiration'
 import { unlock } from '@/lib/awards'
@@ -16,45 +17,6 @@ const links = [
   ['metas', 'Metas', Target],
   ['logros', 'Logros', Trophy],
 ] as const
-function Auth() {
-  const [email, set] = useState(''),
-    [msg, say] = useState('')
-  return (
-    <main className="auth panel pad">
-      <img src="/teide.svg" width="72" alt="" />
-      <h1>Mi Pacto</h1>
-      <p>Recibe un enlace para crear tu cuenta o entrar sin contraseña.</p>
-      <form
-        onSubmit={async (e) => {
-          e.preventDefault()
-          say('Enviando…')
-          const { error } = await db!.auth.signInWithOtp({
-            email,
-            options: { emailRedirectTo: location.origin },
-          })
-          say(
-            error
-              ? 'No se pudo enviar el enlace. Comprueba tu correo e inténtalo de nuevo.'
-              : 'Revisa tu correo para entrar en Mi Pacto.',
-          )
-        }}
-      >
-        <label>
-          Correo electrónico
-          <input
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => set(e.target.value)}
-          />
-        </label>
-        <button className="primary">Enviar enlace de acceso</button>
-        <div role="status">{msg}</div>
-      </form>
-    </main>
-  )
-}
 export default function Shell({ children }: { children: React.ReactNode }) {
   const section = usePathname().slice(1) || 'semana'
   const [d, setData] = useState<Data>(),
