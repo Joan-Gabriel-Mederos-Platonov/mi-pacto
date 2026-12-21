@@ -1,4 +1,4 @@
-const VERSION = 'mi-pacto-v1'
+const VERSION = 'mi-pacto-v2'
 const assets = [
   '/',
   '/offline.html',
@@ -6,6 +6,7 @@ const assets = [
   '/pacto-192.png',
   '/pacto-512.png',
   '/teide.webp',
+  '/nublo.webp',
   '/valle.webp',
   '/manifest.webmanifest',
 ]

@@ -234,8 +234,9 @@ nav svg,
   margin-left: 12px;
 }
 .hero {
+  --landscape: url('/teide.webp');
   margin: 28px 0 24px;
-  min-height: 186px;
+  min-height: clamp(186px, 17vw, 220px);
   display: flex;
   align-items: center;
   padding: 32px 3.4%;
@@ -243,33 +244,21 @@ nav svg,
   border-radius: 24px;
   position: relative;
   overflow: hidden;
-  background: #f6f1e4;
+  background: #f8f3e8;
   isolation: isolate;
 }
-.hero:before,
-.hero:after {
+.hero:before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 14%;
   z-index: -1;
-}
-.hero:before {
-  background: url(/teide.webp) no-repeat right 27% / 83% auto;
-  filter: saturate(0.76);
-  mask-image: linear-gradient(90deg, transparent 18%, black 53%);
-}
-.hero:after {
-  background: linear-gradient(90deg, #f8f3e8 0%, transparent 75%);
+  background: var(--landscape) no-repeat 60% 22% / cover;
+  mask-image: linear-gradient(90deg, transparent, #0003 max(16%, 210px), black max(48%, 360px));
 }
 .dark .hero {
+  --landscape: url('/nublo.webp');
   background: #1b2938;
   border-color: var(--line);
-}
-.dark .hero:before {
-  filter: grayscale(0.45) brightness(0.53) hue-rotate(160deg);
-}
-.dark .hero:after {
-  background: linear-gradient(90deg, #1b2938, transparent 90%);
 }
 .dateNav {
   margin-top: 16px;
@@ -900,9 +889,6 @@ input[type='range'] {
   .pad {
     padding: 20px;
   }
-  .hero:before {
-    background-size: 94% auto;
-  }
 }
 @media (max-width: 960px) {
   .dashboard {
@@ -927,9 +913,6 @@ input[type='range'] {
   }
   .avatar {
     margin-left: 3px;
-  }
-  .hero:before {
-    background-size: cover;
   }
   .hero {
     min-height: 164px;
@@ -1004,21 +987,17 @@ input[type='range'] {
     border-radius: 19px;
     align-items: flex-start;
   }
+  .hero h1 {
+    font-size: min(8.4vw, 34px);
+  }
   .hero:before {
-    background-size: auto 100%;
-    background-position: 66% center;
-    mask-image: linear-gradient(90deg, transparent, black 65%);
-  }
-  .hero:after {
-    background: linear-gradient(90deg, #f8f3e8 3%, #f8f3e8ab 36%, transparent 86%);
-  }
-  .dark .hero:after {
-    background: linear-gradient(90deg, #1b2938 3%, #1b2938b0 48%, transparent 86%);
+    left: 0;
+    mask-image: linear-gradient(65deg, transparent, #0005 228px, black max(65%, 292px));
   }
   .dateNav {
     gap: 8px;
     margin-top: 7px;
-    max-width: 200px;
+    max-width: 220px;
   }
   .dateLabel {
     width: 100%;
@@ -1338,8 +1317,5 @@ header {
   textarea,
   select {
     font-size: 16px;
-  }
-  .hero:before {
-    background-size: cover;
   }
 }
