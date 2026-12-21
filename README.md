@@ -17,9 +17,11 @@ Abre http://localhost:3000. Sin variables de Supabase la app usa solo el almacen
 
 1. Crea un proyecto Supabase. En SQL Editor ejecuta una vez [supabase/schema.sql](supabase/schema.sql) en una base nueva. Instala todas las tablas, las claves externas, los índices, las reglas RLS y las funciones de cierre en una transacción.
 2. Para cerrar aunque no haya visitas, activa Cron en Supabase y ejecuta [supabase/schedule.sql](supabase/schedule.sql) una sola vez. El trabajo revisa los cierres pendientes cada 15 minutos. El cálculo usa la medianoche local del lunes. La apertura de la app y los cambios de hábitos o registros también recuperan los cierres pendientes. Con Cron desactivado se usa esta recuperación.
-3. En Authentication activa el proveedor de email y el registro de cuentas. Usa la plantilla de enlace mágico con `{{ .ConfirmationURL }}`. En URL Configuration fija Site URL al dominio HTTPS de producción y permite su raíz en Redirect URLs. Para desarrollo añade http://localhost:3000. Para correo público configura SMTP y sus límites.
+3. En Supabase Auth activa el proveedor de correo y el registro de cuentas. Conserva `{{ .ConfirmationURL }}` en los enlaces de las plantillas de confirmación de alta y recuperación de contraseña. En **URL Configuration** configura **Site URL** con el origen HTTPS de producción. En **Redirect URLs** permite la raíz y la ruta de recuperación para cada origen de confianza que uses. Por ejemplo, para Mi Pacto añade `https://mi-pacto.vercel.app/` y `https://mi-pacto.vercel.app/reset-password`. En desarrollo usa `http://localhost:3000/` y `http://localhost:3000/reset-password`. Reemplaza el dominio o puerto si es distinto. El inicio de sesión con contraseña no envía correos. Las confirmaciones de alta y la recuperación siguen sujetas a los límites de correo de Supabase. Configura SMTP para producción.
 4. Importa esta carpeta en Vercel como proyecto Next.js. Define en cada entorno `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` con los valores públicos de Connect en Supabase. Para uso local copia [.env.example](.env.example) a `.env.local` y rellena ambas variables. Nunca uses una clave secreta o service_role. No subas archivos .env locales. Sin las dos variables se activa el modo local.
-5. Despliega con el comando de compilación de package.json. Repite el despliegue si cambian las variables públicas. Comprueba en una sesión privada que aparece «Enviar enlace de acceso». Abre el enlace y crea un hábito. Tras salir, accede con otra cuenta y verifica que su lista empieza vacía.
+5. Despliega con el comando de compilación de package.json. Repite el despliegue si cambian las variables públicas. Prueba en una ventana privada el alta, la confirmación de correo si está habilitada y el inicio de sesión. Comprueba que el enlace de recuperación abre `/reset-password`, que guardar la nueva contraseña te lleva a Mi semana y que puedes volver a entrar con ella.
+
+Si antes accedías mediante un enlace mágico, pulsa **Olvidé mi contraseña** e introduce el mismo correo para crear tu primera contraseña. Así mantienes tu cuenta y tus hábitos.
 
 ## Modelo y decisiones
 
@@ -49,13 +51,13 @@ npm start
 
 Para repetir la suite local completa, sin claves de Supabase y con el puerto 3100 libre, ejecuta `bash tests/verify.sh` en Linux. Requiere Chromium. Define CHROMIUM si la ruta no es /usr/bin/chromium. La suite usa perfiles de navegador desechables, parámetros locales y capturas en el directorio superior. Comprueba tipos, lógica, aislamiento entre dos usuarios en PostgreSQL embebido PGlite, compilación, cinco rutas, controles táctiles y comportamiento offline. PGlite simula auth.uid() y los roles de Supabase. No contacta una instancia alojada.
 
-La comprobación independiente del formulario de correo requiere un servidor de prueba en una terminal.
+La comprobación independiente de acceso, registro y recuperación requiere un servidor de prueba en una terminal.
 
 ```sh
 NEXT_PUBLIC_SUPABASE_URL=http://localhost:55432 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_fake npm run dev -- --port 3101
 ```
 
-En otra terminal ejecuta `node tests/auth.mjs`. La prueba intercepta la solicitud del SDK y no envía correo.
+En otra terminal ejecuta `node tests/auth.mjs`. La prueba intercepta las solicitudes del SDK y simula respuestas de Supabase, incluidos los errores de acceso, los límites de envío y la actualización de contraseña. No envía correos.
 
 ## Organización
 
